@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>共同时间规划</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🗓️</span>
+      <span class="brand-text">共同时间规划</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="overview">📊 总览</button>
+      <button class="tab" data-view="settings">✏️ 我的空闲时间</button>
+    </nav>
+    <div class="userbox" id="userbox"></div>
+  </header>
+
+  <section class="weekbar">
+    <button class="icon-btn" id="prevWeek" title="上一周">‹</button>
+    <div class="week-label">
+      <span id="weekLabel"></span>
+      <span class="week-tag" id="weekTag"></span>
+    </div>
+    <button class="icon-btn" id="nextWeek" title="下一周">›</button>
+    <button class="ghost-btn" id="thisWeek">回到本周</button>
+  </section>
+
+  <main>
+    <!-- ========== 总览 ========== -->
+    <section class="view" id="overview">
+      <div class="ov-top">
+        <div class="card">
+          <div class="card-title">
+            <span>👥 参与者</span>
+            <small>点击名字可在计算中排除/加入</small>
+          </div>
+          <div class="chips" id="participants"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>✨ 共同空闲时间</span>
+            <small>≥ 30 分钟</small>
+          </div>
+          <div id="commonList"></div>
+        </div>
+      </div>
+
+      <div class="card grid-card">
+        <div class="grid-scroll">
+          <div class="grid" id="grid"></div>
+        </div>
+        <div class="legend">
+          <span><i class="lg-band"></i>所选成员全部有空</span>
+          <span><i class="lg-now"></i>当前时间</span>
+          <span class="muted">提示：鼠标悬停在日程上可查看该时刻谁有空</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 设置 ========== -->
+    <section class="view hidden" id="settings">
+      <div class="settings-head card">
+        <div>
+          <div class="hello" id="hello"></div>
+          <div class="muted small">拖动滑块两端设置时间上下限，或直接在输入框中输入时间（支持 <code>9</code>、<code>930</code>、<code>9:30</code>、<code>21:00</code> 等格式）。一天可添加多个时段。</div>
+        </div>
+        <div class="head-actions">
+          <button class="ghost-btn" id="copyLastWeek">⤵ 从上周复制</button>
+          <button class="ghost-btn danger" id="clearWeek">清空本周</button>
+        </div>
+      </div>
+
+      <div class="days" id="days"></div>
+
+      <div class="savebar" id="savebar">
+        <span class="save-status" id="saveStatus">所有更改已保存</span>
+        <div class="save-actions">
+          <button class="ghost-btn" id="revertBtn">撤销更改</button>
+          <button class="primary-btn" id="saveBtn">保存</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 名字输入 -->
+  <div class="modal" id="nameModal">
+    <form class="modal-card" id="nameForm" autocomplete="off">
+      <div class="modal-emoji">👋</div>
+      <h2>你好，你是谁？</h2>
+      <p class="muted">输入你的名字后再进入设置，大家就能看到每段空闲时间是谁设置的。</p>
+      <input class="big-input" id="nameInput" maxlength="20" placeholder="例如：小明">
+      <div class="name-hint" id="nameHint"></div>
+      <div class="exist-wrap" id="existWrap">
+        <div class="muted small">已有成员（点击快速选择）：</div>
+        <div class="chips" id="existUsers"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="nameCancel">取消</button>
+        <button type="submit" class="primary-btn">进入设置 →</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 访问口令 -->
+  <div class="modal" id="codeModal">
+    <form class="modal-card" id="codeForm" autocomplete="off">
+      <div class="modal-emoji">🔐</div>
+      <h2>请输入访问口令</h2>
+      <p class="muted" id="codeHint">该页面已设置访问口令，请向创建者索取。</p>
+      <input class="big-input" id="codeInput" type="password" placeholder="访问口令">
+      <div class="modal-actions">
+        <button type="submit" class="primary-btn">确定</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
